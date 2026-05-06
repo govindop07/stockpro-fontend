@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+/* ── Custom Theme Variables ─────────────────────────────────── */
+:root {
+  --accent-blue: #4e73df;
+  --accent-green: #1cc88a;
+  --accent-red: #e74a3b;
+  --accent-orange: #f6c23e;
+  --accent-purple: #8b5cf6;
+  --accent-info: #36b9cc;
+}
+
+/* ── Global Base Styles ─────────────────────────────────────── */
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+a {
+  color: var(--accent-blue);
+}
+
+a:hover {
+  opacity: 0.85;
+}
+
+/* ── Global Form Inputs ─────────────────────────────────────── */
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+select,
+textarea {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #1f2937;
+  font-size: 0.9rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(78, 115, 223, 0.15);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* ── Sidebar Links (dynamic className via template literal) ── */
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  color: #9ca3af;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-left: 3px solid transparent;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+
+.sidebar-link.active {
+  color: #60a5fa;
+  border-left-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.08);
+}
+
+/* ── Badge Classes (used dynamically) ────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  border-radius: 20px;
+}
+
+.badge-success {
+  color: var(--accent-green);
+  background: rgba(28, 200, 138, 0.15);
+}
+
+.badge-danger {
+  color: var(--accent-red);
+  background: rgba(231, 74, 59, 0.15);
+}
+
+.badge-warning {
+  color: var(--accent-orange);
+  background: rgba(246, 194, 62, 0.15);
+}
+
+.badge-info {
+  color: var(--accent-info);
+  background: rgba(54, 185, 204, 0.15);
+}
+
+.badge-muted {
+  color: #6b7280;
+  background: rgba(107, 114, 128, 0.15);
+}
+
+.badge-role {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  color: #fff;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+}
+
+/* ── Alert / Notification Styles ─────────────────────────────── */
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+}
+
+.alert-error {
+  color: var(--accent-red);
+  background: rgba(231, 74, 59, 0.1);
+  border: 1px solid rgba(231, 74, 59, 0.3);
+}
+
+.alert-success {
+  color: var(--accent-green);
+  background: rgba(28, 200, 138, 0.1);
+  border: 1px solid rgba(28, 200, 138, 0.3);
+}
+
+.alert-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #e5e7eb;
+  transition: background 0.2s ease;
+}
+
+.alert-item:hover {
+  background: #f9fafb;
+}
+
+.alert-item.unread {
+  border-left: 3px solid var(--accent-blue);
+  background: rgba(59, 130, 246, 0.04);
+}
+
+.alert-severity {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-right: 0.5rem;
+}
+
+.alert-severity.critical {
+  background: rgba(231, 74, 59, 0.15);
+  color: var(--accent-red);
+}
+
+.alert-severity.warning {
+  background: rgba(246, 194, 62, 0.15);
+  color: var(--accent-orange);
+}
+
+.alert-severity.info {
+  background: rgba(54, 185, 204, 0.15);
+  color: var(--accent-info);
+}
+
+/* ── Button overrides for dynamic classes ────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  border: 1px solid #d1d5db;
+  background: #f3f4f6;
+  color: #1f2937;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  background: #e5e7eb;
+}
+
+.btn-sm {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+.btn-primary {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #3d5fc4;
+}
+
+.btn-danger {
+  background: var(--accent-red);
+  border-color: var(--accent-red);
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: #c0392b;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f9fafb;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .sidebar-link span:last-child {
+    display: none;
+  }
+
+  .sidebar-link {
+    justify-content: center;
+    padding: 0.75rem;
+  }
+}
