@@ -71,8 +71,8 @@ export default function ProductDetail() {
             <div className="flex justify-between py-3 border-b border-gray-100 last:border-0"><span>Category</span><strong>{product.category}</strong></div>
             <div className="flex justify-between py-3 border-b border-gray-100 last:border-0"><span>Brand</span><strong>{product.brand}</strong></div>
             <div className="flex justify-between py-3 border-b border-gray-100 last:border-0"><span>Barcode</span><strong className="font-mono">{product.barcode}</strong></div>
-            <div className="flex justify-between py-3 border-b border-gray-100 last:border-0"><span>Cost Price</span><strong>${product.costPrice}</strong></div>
-            <div className="flex justify-between py-3 border-b border-gray-100 last:border-0"><span>Selling Price</span><strong>${product.sellingPrice}</strong></div>
+            <div className="flex justify-between py-3 border-b border-gray-100 last:border-0"><span>Cost Price</span><strong>₹{product.costPrice}</strong></div>
+            <div className="flex justify-between py-3 border-b border-gray-100 last:border-0"><span>Selling Price</span><strong>₹{product.sellingPrice}</strong></div>
             <div className="flex justify-between py-3 border-b border-gray-100 last:border-0"><span>UoM</span><strong>{product.unitOfMeasure}</strong></div>
             {product.description && <p className="mt-4 text-gray-500">{product.description}</p>}
           </div>

@@ -40,16 +40,28 @@ export default function PurchaseDetail() {
         <Link to="/purchases" className="px-3 py-1 bg-gray-200 text-gray-800 rounded hover:bg-gray-300 text-sm font-medium transition-colors">← Back</Link>
         <div style={{ display: 'flex', gap: '0.5rem' }}>
           {order.status === 'PENDING_APPROVAL' && hasRole('MANAGER', 'ADMIN') && <button onClick={approve} className="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 font-medium transition-colors btn-sm">✓ Approve</button>}
-          {['APPROVED', 'SHIPPED', 'PARTIALLY_DELIVERED'].includes(order.status) && <Link to={`/purchases/${id}/receive`} className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 font-medium transition-colors btn-sm">📦 Receive Goods</Link>}
+          {['APPROVED', 'SHIPPED', 'PARTIALLY_DELIVERED'].includes(order.status) && <Link to={`/purchases/${id}/receive`} className="px-4 py-2 rounded font-medium btn-sm">📦 Receive Goods</Link>}
           {['DRAFT', 'PENDING_APPROVAL'].includes(order.status) && <button onClick={cancel} className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 font-medium transition-colors btn-sm">✕ Cancel</button>}
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>
-        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col items-center justify-center hover:shadow-md transition-shadow"><div className="text-sm text-gray-500 uppercase tracking-wider">PO Number</div><div className="text-2xl font-bold text-gray-800 font-mono">{order.orderNumber}</div></div>
-        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col items-center justify-center hover:shadow-md transition-shadow"><div className="text-sm text-gray-500 uppercase tracking-wider">Status</div><div className="text-2xl font-bold text-gray-800">{order.status}</div></div>
-        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col items-center justify-center hover:shadow-md transition-shadow"><div className="text-sm text-gray-500 uppercase tracking-wider">Expected</div><div className="text-2xl font-bold text-gray-800">{order.expectedDeliveryDate?.substring(0, 10) || 'TBD'}</div></div>
-        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col items-center justify-center hover:shadow-md transition-shadow" style={{ borderTopColor: 'var(--accent-green)' }}><div className="text-sm text-gray-500 uppercase tracking-wider">Total</div><div className="text-2xl font-bold text-gray-800">${order.totalAmount}</div></div>
+        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col items-center justify-center hover:shadow-md transition-shadow">
+          <div className="text-sm text-gray-500 uppercase tracking-wider">PO Number</div>
+          <div className="text-2xl font-bold text-gray-800 font-mono">{order.orderNumber}</div>
+        </div>
+        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col items-center justify-center hover:shadow-md transition-shadow">
+          <div className="text-sm text-gray-500 uppercase tracking-wider">Status</div>
+          <div className="text-2xl font-bold text-gray-800">{order.status}</div>
+        </div>
+        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col items-center justify-center hover:shadow-md transition-shadow">
+          <div className="text-sm text-gray-500 uppercase tracking-wider">Expected</div>
+          <div className="text-2xl font-bold text-gray-800">{order.expectedDeliveryDate?.substring(0, 10) || 'TBD'}</div>
+        </div>
+        <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col items-center justify-center hover:shadow-md transition-shadow" style={{ borderTopColor: 'var(--accent-green)' }}>
+          <div className="text-sm text-gray-500 uppercase tracking-wider">Total</div>
+          <div className="text-2xl font-bold text-gray-800">₹{order.totalAmount}</div>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
@@ -76,14 +88,14 @@ export default function PurchaseDetail() {
               {order.items?.map(item => (
                 <tr key={item.itemId}>
                   <td className="px-4 py-3 text-sm text-gray-800 border-b border-gray-100"><strong>{products[item.productId]?.name || `PRD-${item.productId}`}</strong><br /><span className="text-sm text-gray-500">{products[item.productId]?.sku}</span></td>
-                  <td className="px-4 py-3 text-sm text-gray-800 border-b border-gray-100">${item.unitPrice}</td>
+                  <td className="px-4 py-3 text-sm text-gray-800 border-b border-gray-100">₹{item.unitPrice}</td>
                   <td className="px-4 py-3 text-sm text-gray-800 border-b border-gray-100"><strong>{item.orderedQuantity}</strong></td>
                   <td className="px-4 py-3 text-sm text-gray-800 border-b border-gray-100"><span className={`badge ${item.receivedQuantity >= item.orderedQuantity ? 'badge-success' : item.receivedQuantity > 0 ? 'badge-warning' : 'badge-muted'}`}>{item.receivedQuantity}</span></td>
-                  <td className="px-4 py-3 text-sm text-gray-800 border-b border-gray-100"><strong>${item.subtotal}</strong></td>
+                  <td className="px-4 py-3 text-sm text-gray-800 border-b border-gray-100"><strong>₹{item.subtotal}</strong></td>
                 </tr>
               ))}
             </tbody>
-            <tfoot><tr><td colSpan="4" className="text-right"><strong>Total:</strong></td><td className="px-4 py-3 text-sm text-gray-800 border-b border-gray-100"><strong className="text-green-600">${order.totalAmount}</strong></td></tr></tfoot>
+            <tfoot><tr><td colSpan="4" className="text-right"><strong>Total:</strong></td><td className="px-4 py-3 text-sm text-gray-800 border-b border-gray-100"><strong className="text-green-600">₹{order.totalAmount}</strong></td></tr></tfoot>
           </table>
         </div>
       </div>

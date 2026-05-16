@@ -23,7 +23,7 @@ export default function WarehouseDetail() {
     <div>
       <div className="flex justify-between items-center mb-6">
         <Link to="/warehouses" className="px-3 py-1 bg-gray-200 text-gray-800 rounded hover:bg-gray-300 text-sm font-medium transition-colors">← Back</Link>
-        {hasRole('ADMIN') && <Link to={`/warehouses/${id}/edit`} className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 font-medium transition-colors btn-sm">Edit</Link>}
+        {hasRole('ADMIN') && <Link to={`/warehouses/${id}/edit`} className="px-4 py-2 bg-blue-100 rounded hover:bg-blue-200 font-medium transition-colors btn-sm">Edit</Link>}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -43,7 +43,7 @@ export default function WarehouseDetail() {
             <p className="text-gray-500">Storage Used</p>
             <div className="w-full h-4 bg-gray-200 rounded-full overflow-hidden"><div className="h-full bg-blue-500" style={{ width: `${pct}%` }}></div></div>
             <p className="mt-4">{wh.usedCapacity} / {wh.capacity} units</p>
-            <Link to={`/warehouses/${id}/stock`} className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 font-medium transition-colors w-full block text-center mt-4">Manage Stock</Link>
+            <Link to={`/warehouses/${id}/stock`} className="px-4 py-2 bg-blue-100 text-white rounded hover:bg-blue-200 font-medium w-full block text-center mt-4">Manage Stock</Link>
           </div>
         </div>
       </div>

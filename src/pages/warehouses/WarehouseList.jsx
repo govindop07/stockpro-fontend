@@ -11,13 +11,13 @@ export default function WarehouseList() {
     api.get('/warehouses').then(r => setWarehouses(r.data)).catch(() => {
       console.log("Error while fetching warehouses");
     });
-    fetchWarehouses();
+    // fetchWarehouses();
   }, []);
 
-  const fetchWarehouses = async () => {
-    const warehousesList = await api.get('http://localhost:8083/warehouses/');
-    console.log(warehousesList.data);
-  }
+  // const fetchWarehouses = async () => {
+  //   const warehousesList = await api.get('http://localhost:8083/warehouses/');
+  //   console.log(warehousesList.data);
+  // }
 
   return (
     <div>

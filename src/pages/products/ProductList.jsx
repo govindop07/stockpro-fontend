@@ -54,8 +54,8 @@ export default function ProductList() {
                   <td className="font-mono">{p.sku}</td>
                   <td className="px-4 py-3 text-sm text-gray-800 border-b border-gray-100"><strong>{p.name}</strong></td>
                   <td className="px-4 py-3 text-sm text-gray-800 border-b border-gray-100">{p.category}</td>
-                  <td className="px-4 py-3 text-sm text-gray-800 border-b border-gray-100">${p.costPrice}</td>
-                  <td className="px-4 py-3 text-sm text-gray-800 border-b border-gray-100">${p.sellingPrice}</td>
+                  <td className="px-4 py-3 text-sm text-gray-800 border-b border-gray-100">₹{p.costPrice}</td>
+                  <td className="px-4 py-3 text-sm text-gray-800 border-b border-gray-100">₹{p.sellingPrice}</td>
                   <td className="px-4 py-3 text-sm text-gray-800 border-b border-gray-100"><span className={`badge ${p.isActive ? 'badge-success' : 'badge-danger'}`}>{p.isActive ? 'Active' : 'Inactive'}</span></td>
                   <td className="px-4 py-3 text-sm text-gray-800 border-b border-gray-100">
                     <Link to={`/products/${p.productId}`} className="px-3 py-1 bg-gray-200 text-gray-800 rounded hover:bg-gray-300 text-sm font-medium transition-colors">View</Link>

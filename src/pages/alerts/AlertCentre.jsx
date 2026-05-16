@@ -6,12 +6,33 @@ export default function AlertCentre() {
   const { user } = useAuth();
   const [alerts, setAlerts] = useState([]);
 
-  const load = () => { api.get(`/api/v1/alerts/recipient/${user.userId}`).then(r => setAlerts(r.data)).catch(() => {}); };
-  useEffect(() => { load(); }, []);
+  const load = async () => { 
+    api.get(`/api/v1/alerts/recipient/${user.userId}`)
+    .then(r => setAlerts(r.data))
+    .catch(() => {}); 
 
-  const markRead = async (id) => { await api.put(`/api/v1/alerts/${id}/read`); load(); };
-  const acknowledge = async (id) => { await api.put(`/api/v1/alerts/${id}/acknowledge`); load(); };
-  const markAllRead = async () => { await api.put(`/api/v1/alerts/recipient/${user.userId}/read-all`); load(); };
+    const data = await api.get(`/api/v1/alerts/recipient/${user.userId}`);
+    console.log(data);
+  };
+
+  useEffect(() => { 
+    load(); 
+  }, []);
+
+  const markRead = async (id) => { 
+    await api.put(`/api/v1/alerts/${id}/read`); 
+    load(); 
+  };
+
+  const acknowledge = async (id) => { 
+    await api.put(`/api/v1/alerts/${id}/acknowledge`); 
+    load(); 
+  };
+
+  const markAllRead = async () => { 
+    await api.put(`/api/v1/alerts/recipient/${user.userId}/read-all`); 
+    load(); 
+  };
 
   const severityIcon = (s) => ({ CRITICAL: '🔴', WARNING: '🟡', INFO: '🔵' }[s] || '⚪');
 

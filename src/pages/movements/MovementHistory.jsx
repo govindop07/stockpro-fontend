@@ -50,7 +50,9 @@ export default function MovementHistory() {
           <div className="px-6 py-4 border-b border-gray-100 font-semibold text-gray-800 text-lg">Item Ledger</div>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
-              <thead className="bg-gray-50 border-b border-gray-200"><tr><th className="px-4 py-3 text-sm font-medium text-gray-600 uppercase tracking-wider">Date</th><th className="px-4 py-3 text-sm font-medium text-gray-600 uppercase tracking-wider">Type</th><th className="px-4 py-3 text-sm font-medium text-gray-600 uppercase tracking-wider">Qty</th><th className="px-4 py-3 text-sm font-medium text-gray-600 uppercase tracking-wider">Balance</th><th className="px-4 py-3 text-sm font-medium text-gray-600 uppercase tracking-wider">User</th><th className="px-4 py-3 text-sm font-medium text-gray-600 uppercase tracking-wider">Notes</th></tr></thead>
+              <thead className="bg-gray-50 border-b border-gray-200">
+                <tr>
+                  <th className="px-4 py-3 text-sm font-medium text-gray-600 uppercase tracking-wider">Date</th><th className="px-4 py-3 text-sm font-medium text-gray-600 uppercase tracking-wider">Type</th><th className="px-4 py-3 text-sm font-medium text-gray-600 uppercase tracking-wider">Qty</th><th className="px-4 py-3 text-sm font-medium text-gray-600 uppercase tracking-wider">Balance</th><th className="px-4 py-3 text-sm font-medium text-gray-600 uppercase tracking-wider">User</th><th className="px-4 py-3 text-sm font-medium text-gray-600 uppercase tracking-wider">Notes</th></tr></thead>
               <tbody>
                 {movements.length === 0 ? <tr><td colSpan="6" className="text-center text-gray-500">No history found</td></tr> : movements.map(m => (
                   <tr key={m.movementId}>
